@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closing Scripts | Close More Deals</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); min-height: 100vh; padding: 20px; color: #fff; }
+        .container { max-width: 750px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 8px; font-size: 1.6rem; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 24px; font-size: 0.9rem; }
+        
+        .section { background: #1e1e2e; border-radius: 12px; padding: 20px; margin-bottom: 16px; border: 1px solid #333; }
+        .section h2 { color: #00d4aa; margin-bottom: 16px; font-size: 1.1rem; }
+        
+        label { display: block; color: #aaa; margin-bottom: 8px; font-size: 0.85rem; }
+        select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #252540; color: #fff; font-size: 1rem; margin-bottom: 16px; }
+        select:focus { outline: none; border-color: #00d4aa; }
+        
+        .close-card { background: #252540; border-radius: 10px; padding: 16px; margin-bottom: 14px; border: 1px solid #00d4aa40; }
+        .close-card.recommended { border-color: #00d4aa; box-shadow: 0 0 15px #00d4aa20; }
+        .close-card h3 { color: #ffdd57; font-size: 0.95rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .close-card .tag { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; background: #00d4aa; color: #000; }
+        .close-card .script { color: #ddd; font-size: 0.9rem; line-height: 1.6; margin: 10px 0; white-space: pre-wrap; }
+        .close-card .when { color: #888; font-size: 0.8rem; font-style: italic; }
+        
+        .copy-btn { background: #00d4aa; color: #000; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
+        .copy-btn:hover { background: #00e6b8; }
+        .copy-btn.copied { background: #4ade80; }
+        
+        .situation-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .sit-btn { padding: 10px 14px; border: 1px solid #444; border-radius: 8px; background: #2a2a3e; color: #ccc; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .sit-btn:hover { border-color: #00d4aa; color: #00d4aa; }
+        
+        .tip-box { background: #2a2a40; border-left: 3px solid #ff6b6b; padding: 12px; margin-top: 16px; border-radius: 0 8px 8px 0; }
+        .tip-box p { color: #bbb; font-size: 0.85rem; margin: 4px 0; }
+        .tip-box strong { color: #ff6b6b; }
+        
+        .stat-bar { display: flex; gap: 12px; margin-bottom: 16px; }
+        .stat { flex: 1; background: #252540; padding: 12px; border-radius: 8px; text-align: center; }
+        .stat-num { font-size: 1.4rem; font-weight: 700; color: #00d4aa; }
+        .stat-label { font-size: 0.75rem; color: #888; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Closing Scripts</h1>
+        <p class="subtitle">Pick the right close to get the signature</p>
+        
+        <div class="section">
+            <h2>📊 Quick Stats</h2>
+            <div class="stat-bar">
+                <div class="stat"><div class="stat-num">2.5x</div><div class="stat-label">More closes with right script</div></div>
+                <div class="stat"><div class="stat-num">67%</div><div class="stat-label">Close on first visit</div></div>
+                <div class="stat"><div class="stat-num">#1</div><div class="stat-label">Technique = Ask</div></div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>👤 Customer Situation</h2>
+            <div class="situation-btns">
+                <button class="sit-btn" onclick="setSituation('loved-it')">❤️ Loved the Mattress</button>
+                <button class="sit-btn" onclick="setSituation('price-hesitant')">💰 Price Concern</button>
+                <button class="sit-btn" onclick="setSituation('needs-time')">🤔 Needs Time</button>
+                <button class="sit-btn" onclick="setSituation('spouse-decide')">💑 Needs Spouse</button>
+                <button class="sit-btn" onclick="setSituation('ready-now')">🔥 Ready Today</button>
+            </div>
+            
+            <label>Customer Objection</label>
+            <select id="objection" onchange="updateCloses()">
+                <option value="none">No objection - ready to buy</option>
+                <option value="price">"It's too expensive"</option>
+                <option value="think">"I need to think about it"</option>
+                <option value="spouse">"I need to talk to my spouse"</option>
+                <option value="shop">"I want to shop around"</option>
+                <option value="timing">"It's not the right time"</option>
+                <option value="delivery">"Delivery is too far"</option>
+            </select>
+            
+            <label>Budget Sensitivity</label>
+            <select id="budget" onchange="updateCloses()">
+                <option value="flexible">Flexible Budget</option>
+                <option value="tight">Tight Budget</option>
+                <option value="no-concern">No Budget Concern</option>
+            </select>
+            
+            <label>Urgency Level</label>
+            <select id="urgency" onchange="updateCloses()">
+                <option value="high">Ready Today</option>
+                <option value="medium">This Week</option>
+                <option value="low">Just Looking</option>
+            </select>
+        </div>
+        
+        <div class="section">
+            <h2>✍️ Recommended Closes</h2>
+            <div id="closes"></div>
+        </div>
+        
+        <div class="tip-box">
+            <p><strong>🔥 Hot Close:</strong> "Shall we get you sleeping better starting tonight?"</p>
+            <p><strong>⏰ Timing:</strong> Close after they lie down and say "wow" — their guard is down</p>
+            <p><strong>💡 Pro:</strong> Always have paperwork ready BEFORE you close — show confidence</p>
+        </div>
+    </div>
+    
+    <script>
+        let currentSituation = null;
+        
+        const closes = {
+            'loved-it': {
+                'none': {
+                    budget: {
+                        flexible: [
+                            { name: "The Assumptive Close", script: "Perfect! Let me get you set up on our delivery schedule. What works best for you — weekday or weekend?", when: "When they seem excited and ready", tag: "BEST" },
+                            { name: "The Exclusive Bonus Close", script: "Great choice! If you get it today, I'll include our premium pillow protection plan at no extra charge. Shall I write that up?", when: "When they're excited but need a small push", tag: "BONUS" }
+                        ],
+                        tight: [
+                            { name: "The Value Reminder Close", script: "This mattress will last you 10+ years. That's less than $X per night for better sleep. Can we get you financed today?", when: "When they love it but worry about cost", tag: "VALUE" },
+                            { name: "The Payment Focus Close", script: "Your monthly payment would be just $X — less than your morning coffee. Let's get you sleeping better!", when: "When price is the only hesitation", tag: "PAYMENT" }
+                        ],
+                        'no-concern': [
+                            { name: "The Quick Close", script: "Let's get you all set up. Same-day delivery available — want it tonight?", when: "When money is no object", tag: "FAST" }
+                        ]
+                    },
+                    'price': {
+                        flexible: [
+                            { name: "The Investment Close", script: "I know the price is more than you planned, but think about this: you spend 1/3 of your life sleeping. This is an investment in your health, your energy, your... everything. Shall we do it?", when: "When they love it but sticker shocked", tag: "BEST" }
+                        ],
+                        tight: [
+                            { name: "The Finance Escape Close", script: "Let me show you our 0% APR options. You could be paying as little as $X/month. That's less than you'd spend on renting a mattress elsewhere. Fair?", when: "When they can't afford upfront", tag: "FINANCE" }
+                        ],
+                        'no-concern': [
+                            { name: "The Price Dismissive Close", script: "For a mattress that will change how you sleep, this is actually a steal. Want me to add the extended warranty?", when: "When they can afford but mention price", tag: "UPSELL" }
+                        ]
+                    },
+                    'think': [
+                        { name: "The Urgency Close", script: "I totally understand. But this particular model is on backorder — we only have 2 left in stock. If you decide later, I can't guarantee it'll be here. Should we hold one for you?", when: "When they need time but you have inventory", tag: "SCARCITY" },
+                        { name: "The Risk Reversal Close", script: "Take 30 days. If you don't love it, we'll exchange it — no questions asked. You've already tried it and loved it. What's there to think about?", when: "When they've already tested it", tag: "RISK-FREE" }
+                    ],
+                    'spouse': [
+                        { name: "The Spouse Inclusion Close", script: "I totally get it — this is a big decision. Why don't you take a video of yourself on the mattress showing how comfortable it is? Show your spouse and bring them back tomorrow to try it together.", when: "When they need to bring spouse", tag: "VIDEO" },
+                        { name: "The Decision Maker Close", script: "Let's schedule a time when you both can come in. I can stay late — what works for you two?", when: "When they're open to scheduling", tag: "SCHEDULE" }
+                    ],
+                    'shop': [
+                        { name: "The Comparison Close", script: "Absolutely — shop around! But here's what I'll tell you: we price match ANY competitor, plus we have 1000+ stores for service. You'll never beat our warranty. Come back with their price and I'll beat it.", when: "When they want to compare", tag: "MATCH" }
+                    ],
+                    'timing': [
+                        { name: "The Now Close", script: "Life's too short to wait for better sleep. You've tried it, you love it. Why not start sleeping better TONIGHT instead of next month?", when: "When timing feels off", tag: "NOW" }
+                    ],
+                    'delivery': [
+                        { name: "The Delivery Solution Close", script: "We actually offer free delivery over 50 miles — that's most of our customers. And we can do same-day delivery if you order before 2pm. Want to check your address?", when: "When delivery is concern", tag: "FREE" }
+                    ]
+                },
+                'price-hesitant': {
+                    budget: {
+                        flexible: [
+                            { name: "The Investment Close", script: "I hear you on price. But you're investing in 1/3 of your life. That's 8 hours every night for the next 10 years. That's less than a movie ticket per night. Fair?", when: "When they hesitate on price", tag: "INVESTMENT" }
+                        ],
+                        tight: [
+                            { name: "The Budget Breakdown Close", script: "Let me show you something. We have a payment option at $X/month — that's $X per night. Can you really put a price on better sleep?", when: "When budget is genuinely tight", tag: "PAYMENT" },
+                            { name: "The Trade-In Close", script: "We actually have a trade-in program. Bring your old mattress and we'll give you $X credit. That brings this down significantly. Want me to run the numbers?", when: "When they have an old mattress", tag: "TRADE-IN" }
+                        ],
+                        'no-concern': [
+                            { name: "The Quality Close", script: "You get what you pay for in mattresses. This one comes with a 10-year warranty and the comfort guarantee. That's peace of mind worth paying for.", when: "When price is just an objection", tag: "QUALITY" }
+                        ]
+                    }
+                },
+                'needs-time': {
+                    budget: {
+                        flexible: [
+                            { name: "The Trial Close", script: "No problem — take 100 nights to decide. But here's the thing: this particular bed has been our #1 seller. If you wait too long, we might run out. Want me to put it on hold for 48 hours?", when: "When they need to think", tag: "HOLDS" }
+                        ],
+                        tight: [
+                            { name: "The Pressure-Free Close", script: "No rush at all. But when you're ready, just know we have financing as low as $X/month. Text me when you've made your decision — I'll be here.", when: "When you don't want pressure", tag: "LOW-KEY" }
+                        ],
+                        'no-concern': [
+                            { name: "The Convenience Close", script: "Take your time. But I'll be here when you're ready. Pro tip: we can have this delivered by tomorrow if you decide today.", when: "When they just need space", tag: "CONVENIENCE" }
+                        ]
+                    }
+                },
+                'spouse-decide': {
+                    budget: {
+                        flexible: [
+                            { name: "The Bring Them In Close", script: "Makes sense — this is a big decision! When can you bring your spouse in? I can stay late or we can do a private appointment. What works for you both?", when: "When spouse approval needed", tag: "SCHEDULE" },
+                            { name: "The Video Close", script: "Perfect — this is definitely a 'two yes' decision. Can you take a video of yourself on the mattress? Show them how you feel. That's worth a thousand words.", when: "When they're on board but spouse isn't", tag: "VIDEO" }
+                        ],
+                        tight: [
+                            { name: "The Finance Pair Close", script: "Bring your spouse — I can show you both the financing options together. Sometimes it helps to see the monthly payment to make the decision easier.", when: "When finances are a couple discussion", tag: "FINANCE" }
+                        ],
+                        'no-concern': [
+                            { name: "The Quality Assurance Close", script: "When your spouse comes in, I'll give you both a private demo. This mattress is so good, it'll sell itself. Just bring them in!", when: "When they can afford but need spouse", tag: "PRIVATE" }
+                        ]
+                    }
+                },
+                'ready-now': {
+                    budget: {
+                        flexible: [
+                            { name: "The Lightning Close", script: "Let's do this! I'll get the paperwork ready — want it delivered this evening or tomorrow?", when: "When they're ready to sign", tag: "FAST" },
+                            { name: "The Today Bonus Close", script: "Awesome! Since you're getting it today, I'm going to throw in free delivery AND our premium sheets. Let's get you sleeping better starting tonight!", when: "When they want instant gratification", tag: "BONUS" }
+                        ],
+                        tight: [
+                            { name: "The Quick Finance Close", script: "Let me run your approval — takes 2 minutes. Then we schedule delivery. What's your phone number?", when: "When ready but need financing", tag: "FAST" },
+                            { name: "The Layaway Close", script: "You can actually do our layaway program — put down $X and pay the rest when it arrives. No credit check. Want me to set that up?", when: "When financing isn't an option", tag: "LAYAWAY" }
+                        ],
+                        'no-concern': [
+                            { name: "The White Glove Close", script: "Excellent choice. We'll send our white-glove team to set everything up. They'll even remove your old mattress. Want champagne on delivery? (Just kidding — but seriously, you deserve this.)", when: "When money is no object", tag: "WHITE-GLOVE" }
+                        ]
+                    }
+                }
+            }
+        };
+        
+        function setSituation(sit) {
+            currentSituation = sit;
+            document.querySelectorAll('.sit-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Auto-set objection based on situation
+            const objectionMap = {
+                'loved-it': 'none',
+                'price-hesitant': 'price',
+                'needs-time': 'think',
+                'spouse-decide': 'spouse',
+                'ready-now': 'none'
+            };
+            document.getElementById('objection').value = objectionMap[sit];
+            updateCloses();
+        }
+        
+        function updateCloses() {
+            const situation = currentSituation || 'loved-it';
+            const objection = document.getElementById('objection').value;
+            const budget = document.getElementById('budget').value;
+            const urgency = document.getElementById('urgency').value;
+            
+            let closesData = closes[situation]?.[objection] || closes[situation]?.['none'] || {};
+            
+            if (typeof closesData === 'object' && !Array.isArray(closesData)) {
+                closesData = closesData[budget] || closesData['flexible'] || [];
+            }
+            
+            // Add urgency-based closes
+            if (urgency === 'high' && objection === 'none') {
+                closesData = [{ name: "⚡ Now Close", script: "Let's go! I'll process this right now. Delivery tonight or tomorrow — what's better?", when: "When they're ready NOW", tag: "NOW" }, ...closesData];
+            }
+            
+            const container = document.getElementById('closes');
+            
+            if (!closesData.length) {
+                container.innerHTML = '<p style="color:#888;text:center;">Select a customer situation above</p>';
+                return;
+            }
+            
+            container.innerHTML = closesData.map((close, i) => `
+                <div class="close-card ${i === 0 ? 'recommended' : ''}">
+                    <h3>${close.name} ${close.tag ? `<span class="tag">${close.tag}</span>` : ''}</h3>
+                    <div class="script">"${close.script}"</div>
+                    <div class="when">${close.when}</div>
+                    <button class="copy-btn" onclick="copyScript(this, \`${close.script.replace(/`/g, '\\`')}\`)">Copy Script</button>
+                </div>
+            `).join('');
+        }
+        
+        function copyScript(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = '✓ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy Script';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+        
+        updateCloses();
+    </script>
+</body>
+</html>
